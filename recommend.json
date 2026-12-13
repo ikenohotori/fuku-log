@@ -1,0 +1,17 @@
+{
+  "tempMean": 17,
+  "intercept": -0.5,
+  "tempCoef": 0.15,
+  "items": [
+    { "id": "i1", "name": "ネイビージャケット", "category": "outer", "effect": 0.30 },
+    { "id": "i2", "name": "グレーパーカー", "category": "outer", "effect": 0.22 },
+    { "id": "i3", "name": "ベージュコート", "category": "outer", "effect": 0.45 },
+    { "id": "i4", "name": "白シャツ", "category": "top", "effect": 0.10 },
+    { "id": "i5", "name": "青ニット", "category": "top", "effect": 0.25 },
+    { "id": "i6", "name": "ベスト", "category": "top", "effect": 0.08 },
+    { "id": "i7", "name": "黒ヒートテック", "category": "inner", "effect": 0.15 },
+    { "id": "i8", "name": "白Tシャツ", "category": "inner", "effect": 0.03 },
+    { "id": "i9", "name": "デニム", "category": "bottom", "effect": 0.12 },
+    { "id": "i10", "name": "黒スラックス", "category": "bottom", "effect": 0.06 }
+  ]
+}
