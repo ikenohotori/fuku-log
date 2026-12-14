@@ -60,21 +60,21 @@
   .sheet{position:absolute;left:0;right:0;bottom:0;max-height:75%;overflow-y:auto;background:var(--bg);z-index:21;padding:14px;border-radius:12px 12px 0 0}
   .sheet .tile{width:100%}
   .recbadge{position:absolute;left:5px;top:5px;font-family:var(--mono);font-size:10px;background:var(--accent);color:var(--on-accent);padding:1px 5px;border-radius:var(--r-sm);pointer-events:none}
-  .feel.big button{padding:24px 2px;font-size:13px;line-height:1.3}
+  .feel.big button{padding:12px 2px;font-size:13px;line-height:1.3}
   .rtile .cl{font-size:11px;color:var(--sub);letter-spacing:var(--ls);margin:0 0 3px}
   .rtile .tile.chg{border-color:var(--accent)}
   .rtile .tile .sw{position:absolute;right:5px;top:5px;width:32px;height:32px;border-radius:var(--pill);background:#0006;display:flex;align-items:center;justify-content:center}
   .rtile .tile .sw.ed{right:42px}
   .rtile .tile .sw svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .rtile .tile.nophoto .sw{background:var(--line)} .rtile .tile.nophoto .sw svg{stroke:var(--ink)}
-  .tempbox{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-  .tempbox .n{font-family:var(--mono);font-size:44px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
-  .tempbox .n small{font-size:18px;margin-left:2px}
+  .tempbox{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .tempbox .n{font-family:var(--mono);font-size:28px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+  .tempbox .n small{font-size:13px;margin-left:2px}
   .tempbox .pr{margin-left:auto;text-align:right}
-  .tempbox .pr b{font-size:17px;font-weight:700;display:block}
-  .tempbox .pr span{font-family:var(--mono);font-size:11px;color:var(--sub)}
-  .scale{position:relative;height:8px;border-radius:4px;margin:0 0 14px;background:linear-gradient(90deg,var(--vcold),var(--cold),var(--ok),var(--hot),var(--vhot))}
-  .scale i{position:absolute;top:-3px;width:3px;height:14px;background:#fff;border:1px solid var(--ink);transform:translateX(-50%)}
+  .tempbox .pr b{font-size:14px;font-weight:700;display:block}
+  .tempbox .pr span{font-family:var(--mono);font-size:10px;color:var(--sub)}
+  .scale{position:relative;height:5px;border-radius:3px;margin:0 0 10px;background:linear-gradient(90deg,var(--vcold),var(--cold),var(--ok),var(--hot),var(--vhot))}
+  .scale i{position:absolute;top:-3px;width:3px;height:11px;background:#fff;border:1px solid var(--ink);transform:translateX(-50%)}
   .feel{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
   .feel button{border:0;border-radius:var(--r);padding:16px 2px;font-size:13px;font-weight:700;color:#fff;cursor:pointer}
   .feel .vcold{background:var(--vcold)} .feel .cold{background:var(--cold)} .feel .ok{background:var(--ok)} .feel .hot{background:var(--hot)} .feel .vhot{background:var(--vhot)}
@@ -108,7 +108,7 @@
   .note{font-size:12px;color:var(--sub);line-height:1.6}
   #fixfoot:empty{display:none}
   #fixfoot .fixbar{padding:10px 14px;background:var(--bg);border-top:1px solid var(--line)}
-  #fixfoot .fixbar.feel{display:grid;padding:10px 14px;gap:3px}
+  #fixfoot .fixbar.feel{display:grid;padding:8px 14px;gap:3px}
   .feel.big button{border-radius:0;transition:opacity .15s}
   .feel.big button:nth-child(1){border-radius:32px 0 0 32px}
   .feel.big button:nth-child(5){border-radius:0 32px 32px 0}
@@ -117,7 +117,7 @@
   .feel.big button.pick{box-shadow:inset 0 0 0 3px var(--accent)}
   .chip-rec{display:flex;align-items:center;gap:5px;margin:10px 0 0 auto;padding:9px 18px;border:1px solid var(--accent);border-radius:14px;background:transparent;color:var(--accent);font-size:12px;font-weight:700;cursor:pointer}
   .chip-rec svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-  .feel.big .rec-btn{grid-column:1/-1;margin-top:20px;border-radius:var(--r);background:var(--accent);color:var(--on-accent);padding:16px;font-size:16px;font-weight:700}
+  .feel.big .rec-btn{grid-column:1/-1;margin-top:8px;border-radius:var(--r);background:var(--accent);color:var(--on-accent);padding:6px;font-size:14px;font-weight:700}
   .feel.big .rec-btn:disabled{background:var(--line);color:var(--sub);cursor:not-allowed}
   #toast{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:13px;padding:9px 16px;border-radius:var(--pill);opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
   #toast.show{opacity:1}

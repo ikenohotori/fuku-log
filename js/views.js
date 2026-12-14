@@ -85,7 +85,7 @@ export function viewToday(state, ui) {
     ? todayCard(state, ui, groups) + sheet(state, ui, groups)
     : `<div class="emptybox"><span>服を登録してください</span><button class="btn small" data-act="newItem">＋ 服を追加</button></div>`;
   const canRecord = ui.feelSel !== null && groups.length > 0;
-  const foot = `<div class="fixbar feel big">${[-2, -1, 0, 1, 2].map(v => [v, FEEL[v]]).map(([v, f]) => `<button class="${f.k} ${ui.feelSel !== null && ui.feelSel !== v ? 'dim' : ''} ${ui.feelSel === v ? 'pick' : ''}" data-act="feelSel" data-f="${v}">${f.t.replace('少し', '少し<br>')}</button>`).join('')}<button class="rec-btn" data-act="feel" ${canRecord ? '' : 'disabled'}>記録</button></div>`;
+  const foot = `<div class="fixbar feel big">${[-2, -1, 0, 1, 2].map(v => [v, FEEL[v]]).map(([v, f]) => `<button class="${f.k} ${ui.feelSel !== null && ui.feelSel !== v ? 'dim' : ''} ${ui.feelSel === v ? 'pick' : ''}" data-act="feelSel" data-f="${v}">${f.t}</button>`).join('')}<button class="rec-btn" data-act="feel" ${canRecord ? '' : 'disabled'}>記録</button></div>`;
   return head + body + foot;
 }
 

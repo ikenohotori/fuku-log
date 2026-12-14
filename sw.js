@@ -1,6 +1,6 @@
 // アプリ本体は cache-first。recommend.json はネット優先で、失敗したらキャッシュ。
 // 配信するファイルを変えたら CACHE の版を上げる。
-const CACHE = 'fuku-log-v5';
+const CACHE = 'fuku-log-v7';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/config.js', 'js/db.js', 'js/store.js', 'js/logic.js', 'js/photo.js', 'js/views.js', 'js/demo.js',
