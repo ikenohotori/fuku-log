@@ -102,3 +102,11 @@ export async function saveCategory(cat) {
   await db.put('categories', cat);
   await pruneToday();
 }
+
+/** 服が1着もない種類だけ消せる(記録の服の名前を失わないため) */
+export async function deleteCategory(id) {
+  if (state.items.some(i => i.categoryId === id)) throw new Error('category not empty');
+  state.categories = state.categories.filter(c => c.id !== id);
+  await db.del('categories', id);
+  await pruneToday();
+}

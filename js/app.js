@@ -6,7 +6,7 @@ import { buildCsv, fallbackPick, groupByCategory, nextInCategory, recBest, timeO
 import { shrink, urlFor } from './photo.js';
 import { FEEL_NAME, tabsHtml, viewCat, viewForm, viewHistory, viewItems, viewToday } from './views.js';
 
-const ui = { today: ymd(new Date()), feelSel: null, sheet: null, delAsk: null, form: null, catForm: null };
+const ui = { today: ymd(new Date()), feelSel: null, sheet: null, delAsk: null, catDelAsk: false, form: null, catForm: null };
 const $ = id => document.getElementById(id);
 
 function toast(msg) {
@@ -42,7 +42,7 @@ async function render() {
   const [name, arg] = route();
   let html = '', tab = '', showTabs = true;
   if (name !== 'items' || !arg) ui.form = null;
-  if (name !== 'cat') ui.catForm = null;
+  if (name !== 'cat') { ui.catForm = null; ui.catDelAsk = false; }
   if (name === 'history') { html = viewHistory(state, ui); tab = 'history'; }
   else if (name === 'items' && !arg) { html = viewItems(state); tab = 'items'; }
   else if (name === 'items') {
@@ -51,7 +51,7 @@ async function render() {
   } else if (name === 'cat') {
     const c = state.categories.find(x => x.id === arg);
     if (!c) return goto('#/items');
-    if (!ui.catForm || ui.catForm.id !== arg) ui.catForm = { id: arg, name: c.name };
+    if (!ui.catForm || ui.catForm.id !== arg) { ui.catForm = { id: arg, name: c.name }; ui.catDelAsk = false; }
     html = viewCat(state, ui); showTabs = false;
   } else { html = viewToday(state, ui); tab = 'today'; }
 
@@ -182,6 +182,12 @@ const actions = {
     await store.saveCategory({ ...c, hidden });
     toast(hidden ? '非表示にしました' : '表示に戻しました'); goto('#/items');
   },
+  catDelAsk() {
+    if (state.items.some(i => i.categoryId === ui.catForm.id)) return toast('服が残っています。先に別の種類へ移してください');
+    ui.catDelAsk = true;
+  },
+  catDelNo: () => { ui.catDelAsk = false; },
+  async catDelYes() { await store.deleteCategory(ui.catForm.id); ui.catDelAsk = false; toast('種類を消しました'); goto('#/items'); },
   delAsk: el => { ui.delAsk = el.dataset.id; },
   delNo: () => { ui.delAsk = null; },
   async delYes(el) { await store.deleteFeeling(el.dataset.id); ui.delAsk = null; toast('削除しました'); },

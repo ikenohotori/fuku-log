@@ -22,7 +22,7 @@
   #view::-webkit-scrollbar{width:4px}
   #view::-webkit-scrollbar-thumb{background:transparent;border-radius:4px}
   #view.scrolling::-webkit-scrollbar-thumb{background:#0004}
-  .iconbtn{border:0;background:none;color:var(--sub);font-size:14px;padding:2px 8px;margin-left:2px;cursor:pointer;border-radius:var(--r-sm)}
+  .iconbtn{border:0;background:none;color:var(--sub);font-size:14px;padding:8px 12px;margin-left:2px;display:inline-flex;vertical-align:middle;cursor:pointer;border-radius:var(--r-sm)}
   .iconbtn:active{background:var(--line)}
   .back{border:0;background:none;font-size:15px;color:var(--accent);padding:6px 4px;cursor:pointer}
   nav{display:flex;border-top:1px solid var(--line);background:var(--card)}
@@ -125,3 +125,5 @@
 
   /* ---- 以下はモックにない追加(服が0着の表示のみ) ---- */
   .emptybox{display:flex;flex-direction:column;align-items:center;gap:12px;padding:28px 12px;border:2px dashed var(--line);border-radius:var(--r);font-size:14px;color:var(--ink)}
+
+  .iconbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}

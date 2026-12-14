@@ -110,7 +110,7 @@ export function viewItems(state) {
   let h = `<header class="top fixed"><h1>服</h1><button class="btn small" data-act="newItem">＋ 追加</button></header>`;
   for (const c of state.categories) {
     const list = state.items.filter(i => i.categoryId === c.id);
-    h += `<div class="cat" ${c.hidden ? 'style="opacity:.5"' : ''}><h2><span>${esc(c.name)}<button class="iconbtn" data-act="editCat" data-id="${esc(c.id)}" aria-label="${esc(c.name)}を編集">✎</button></span></h2><div class="grid">
+    h += `<div class="cat" ${c.hidden ? 'style="opacity:.5"' : ''}><h2><span>${esc(c.name)}<button class="iconbtn" data-act="editCat" data-id="${esc(c.id)}" aria-label="${esc(c.name)}を編集">${ICON.edit}</button></span></h2><div class="grid">
       ${list.map(i => tile(i, i.hidden ? 'hiddenitem' : '', `data-act="editItem" data-id="${esc(i.id)}"`)).join('') || '<div class="empty" style="grid-column:1/-1">まだありません</div>'}
     </div></div>`;
   }
@@ -122,6 +122,7 @@ export function viewCat(state, ui) {
   return `<header class="top fixed"><button class="back" data-act="go" data-to="#/items">‹ 戻る</button><h1>種類</h1></header>
     <div class="field"><label>名前<span class="req">*</span></label><input type="text" id="cname" value="${esc(c.name)}"></div>
     <button class="btn danger" data-act="hideCat">${cur.hidden ? '表示に戻す' : '非表示にする'}</button>
+    ${ui.catDelAsk ? `<div class="fr ask" style="margin-top:12px"><span class="aq">この種類を消しますか</span><button class="del no" data-act="catDelNo">やめる</button><button class="del yes" data-act="catDelYes">消す</button></div>` : `<button class="btn danger" style="margin-top:10px" data-act="catDelAsk">削除する</button>`}
     <div class="fixbar"><button class="btn" data-act="saveCat">保存</button></div>`;
 }
 
